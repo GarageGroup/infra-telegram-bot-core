@@ -29,6 +29,7 @@ internal sealed class ChatUpdateJsonConverter : JsonConverter<ChatUpdate>
             ChannelPost = updateJson.ChannelPost,
             EditedChannelPost = updateJson.EditedChannelPost,
             CallbackQuery = updateJson.CallbackQuery,
+            WidgetQuery = updateJson.WidgetQuery,
             MyChatMember = updateJson.MyChatMember,
             ChatMember = updateJson.ChatMember,
             ChatJoinRequest = updateJson.ChatJoinRequest
@@ -50,6 +51,7 @@ internal sealed class ChatUpdateJsonConverter : JsonConverter<ChatUpdate>
             ChannelPost = value.ChannelPost,
             EditedChannelPost = value.EditedChannelPost,
             CallbackQuery = value.CallbackQuery,
+            WidgetQuery = value.WidgetQuery,
             MyChatMember = value.MyChatMember,
             ChatMember = value.ChatMember,
             ChatJoinRequest = value.ChatJoinRequest
@@ -67,6 +69,7 @@ internal sealed class ChatUpdateJsonConverter : JsonConverter<ChatUpdate>
             { ChannelPost: not null }           => FromMessage(update.ChannelPost),
             { EditedChannelPost: not null }     => FromMessage(update.EditedChannelPost),
             { CallbackQuery: not null }         => FromCallbackQuery(update.CallbackQuery),
+            { WidgetQuery: not null }           => FromWidgetQuery(update.WidgetQuery),
             { MyChatMember: not null }          => FromMemberUpdated(update.MyChatMember),
             { ChatMember: not null }            => FromMemberUpdated(update.ChatMember),
             { ChatJoinRequest: not null }       => FromJoinRequest(update.ChatJoinRequest),
@@ -80,6 +83,11 @@ internal sealed class ChatUpdateJsonConverter : JsonConverter<ChatUpdate>
     private static BotUserChat? FromCallbackQuery(BotCallbackQuery query)
         =>
         query.Message is null ? null : new(query.From, query.Message.Chat);
+
+    // A query from a widget in an inline message has no chat
+    private static BotUserChat? FromWidgetQuery(BotWidgetQuery query)
+        =>
+        query.Chat is null ? null : new(query.From, query.Chat);
 
     private static BotUserChat FromMemberUpdated(BotChatMemberUpdated member)
         =>

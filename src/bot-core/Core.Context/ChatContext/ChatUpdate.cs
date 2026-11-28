@@ -30,6 +30,8 @@ public sealed record class ChatUpdate
 
     public BotCallbackQuery? CallbackQuery { get; init; }
 
+    public BotWidgetQuery? WidgetQuery { get; init; }
+
     public BotChatMemberUpdated? MyChatMember { get; init; }
 
     public BotChatMemberUpdated? ChatMember { get; init; }

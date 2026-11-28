@@ -25,6 +25,8 @@ internal sealed record class ChatUpdateJson
 
     public BotCallbackQuery? CallbackQuery { get; init; }
 
+    public BotWidgetQuery? WidgetQuery { get; init; }
+
     public BotShippingQuery? ShippingQuery { get; init; }
 
     public BotPreCheckoutQuery? PreCheckoutQuery { get; init; }
