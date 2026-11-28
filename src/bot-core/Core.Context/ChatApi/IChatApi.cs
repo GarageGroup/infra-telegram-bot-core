@@ -69,4 +69,20 @@ public interface IChatApi
     Task<ChatFileLink> GetFileLinkAsync(string fileId, CancellationToken cancellationToken);
 
     Task<BotMessage> SendPhotoAsync(ChatPhotoSendRequest request, CancellationToken cancellationToken);
+
+    Task<BotMessage> SendWidgetAsync(ChatWidgetSendRequest request, CancellationToken cancellationToken);
+
+    // A query of a widget must be answered within 15 seconds, also when the action has failed
+    Task AnswerWidgetQueryAsync(string widgetQueryId, [AllowNull] string data, CancellationToken cancellationToken)
+        =>
+        AnswerWidgetQueryAsync(
+            request: new(widgetQueryId)
+            {
+                Data = data
+            },
+            cancellationToken: cancellationToken);
+
+    Task AnswerWidgetQueryAsync(ChatWidgetQueryAnswerRequest request, CancellationToken cancellationToken);
+
+    Task EditMessageWidgetDataAsync(ChatMessageWidgetDataEditRequest request, CancellationToken cancellationToken);
 }
